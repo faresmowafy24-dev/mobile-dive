@@ -9,13 +9,13 @@ workflows:
       - name: Install XcodeGen and Rust
         script: |
           brew install xcodegen rustup
-          export PATH="$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin:$PATH"
+          export PATH="/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
           rustup toolchain install stable
           rustup default stable
           rustup target add aarch64-apple-ios
       - name: Prepare dependencies and generate project
         script: |
-          export PATH="$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin:$PATH"
+          export PATH="/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
           FLIGHT_FETCH_LOCKED=1 bash Tools/prepare.sh
       - name: Build unsigned IPA
         script: |
