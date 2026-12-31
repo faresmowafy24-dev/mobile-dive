@@ -1,0 +1,24 @@
+name: Build MobileDive IPA
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Prepare dependencies
+        run: bash Tools/prepare.sh
+      - name: Generate Xcode project and build
+        run: |
+          cd iOS
+          xcodegen generate
+          xcodebuild -project MobileDive.xcodeproj -scheme MobileDive -configuration Release -sdk iphoneos -archivePath $PWD/build/MobileDive.xcarchive archive CODE_SIGNING_ALLOWED=NO
+          mkdir -p Payload
+          cp -r build/MobileDive.xcarchive/Products/Applications/*.app Payload/
+          zip -r ../MobileDive.ipa Payload
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: MobileDive-IPA
+          path: MobileDive.ipa
