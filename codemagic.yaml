@@ -7,7 +7,7 @@ workflows:
       xcode: latest
     scripts:
       - name: Install XcodeGen
-        script: brew install xcodegen
+        script: brew install xcodegen rust
       - name: Prepare dependencies
         script: bash Tools/prepare.sh
       - name: Generate Xcode project and build unsigned IPA
