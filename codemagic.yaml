@@ -6,17 +6,20 @@ workflows:
     environment:
       xcode: latest
     scripts:
-      - name: Install XcodeGen
-        script: brew install xcodegen rust
-      - name: Prepare dependencies
-        script: bash Tools/prepare.sh
-      - name: Generate Xcode project and build unsigned IPA
+      - name: Install XcodeGen and Rust
         script: |
-          cd iOS
-          xcodegen generate
+          brew install xcodegen rust
+          rustup-init -y --default-toolchain stable --target aarch64-apple-ios
+      - name: Prepare dependencies and generate project
+        script: |
+          source "$HOME/.cargo/env"
+          FLIGHT_FETCH_LOCKED=1 bash Tools/prepare.sh
+      - name: Build unsigned IPA
+        script: |
+          cd build/TestFlight/src
           xcodebuild -project MobileDive.xcodeproj -scheme MobileDive -configuration Release -sdk iphoneos -archivePath $PWD/build/MobileDive.xcarchive archive CODE_SIGNING_ALLOWED=NO
           mkdir -p Payload
           cp -r build/MobileDive.xcarchive/Products/Applications/*.app Payload/
-          zip -r ../MobileDive.ipa Payload
+          zip -r ../../../MobileDive.ipa Payload
     artifacts:
       - MobileDive.ipa
