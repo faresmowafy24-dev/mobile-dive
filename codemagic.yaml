@@ -24,10 +24,8 @@ workflows:
           cd build/TestFlight/src
           xcodebuild -project MobileDive.xcodeproj -scheme MobileDive -configuration Release -sdk iphoneos SYMROOT="$PWD/out" build CODE_SIGNING_ALLOWED=NO
           mkdir -p Payload
-          APP_PATH=$(find out -name "*.app" -maxdepth 3 | head -n 1)
-          echo "Found app at: $APP_PATH"
-          cp -R "$APP_PATH" Payload/
-          ls -la Payload/
-          zip -r ../../../MobileDive.ipa Payload
+          cp -Rp out/Release-iphoneos/MobileDive.app Payload/
+          ls -la Payload/MobileDive.app/Info.plist
+          zip -ry ../../../MobileDive.ipa Payload
     artifacts:
       - MobileDive.ipa
